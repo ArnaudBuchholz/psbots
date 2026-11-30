@@ -1,7 +1,7 @@
-import type { IArray } from './IArray.js';
+import { IReadOnlyArray } from './IReadOnlyArray.js';
 import type { Value } from './values/Value.js';
 
-export interface IStack extends IArray {
+export interface IStack extends IReadOnlyArray {
   /**
    * Atomic swap of two elements
    * @throws rangecheckerror
