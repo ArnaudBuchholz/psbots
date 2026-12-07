@@ -13,7 +13,7 @@
   "keywords": [],
   "type": "module",
   "devDependencies": {
-    "assemblyscript": "^0.28.20"
+    "assemblyscript": "^0.28.21"
   },
   "exports": {
     ".": {
