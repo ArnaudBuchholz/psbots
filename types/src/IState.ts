@@ -1,11 +1,12 @@
 import type { IStack } from './IStack.js';
 import type { ICallStack } from './ICallStack.js';
+import type { DictionaryValue } from './values/DictionaryValue.js';
 
 /** Public version of the engine state */
 export interface IState {
-  readonly idle: boolean;
+  idle: boolean;
   readonly operands: IStack;
-  readonly dictionaries: IStack;
+  readonly dictionaries: IStack<DictionaryValue>;
   readonly calls: ICallStack;
   readonly callEnabled: boolean;
   /** Set when an exception is raised */

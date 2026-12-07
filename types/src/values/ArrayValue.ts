@@ -1,11 +1,12 @@
 import type { IAbstractValue } from '../IAbstractValue.js';
 import type { IReadOnlyArray } from '../IReadOnlyArray.js';
 import type { IArray } from '../IArray.js';
+import type { Value } from './Value.js';
 
 interface IReadOnlyArrayValue extends IAbstractValue {
   readonly type: 'array';
   readonly isReadOnly: true;
-  readonly array: IReadOnlyArray;
+  readonly array: IReadOnlyArray<Value>;
 }
 
 interface IArrayValue extends IAbstractValue {
