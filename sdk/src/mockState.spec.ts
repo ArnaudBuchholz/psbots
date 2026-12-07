@@ -22,3 +22,28 @@ describe('operands stack', () => {
     expect(state.operands.at(1)).toStrictEqual(toValue(1));
   });
 });
+
+describe('dictionaries stack', () => {
+  const dictionary = toValue({});
+
+  it('fails on non dictionary', () => {
+    const state = buildMockState();
+    // @ts-expect-error
+    expect(() => state.dictionaries.popush(0, toValue(1))).toThrow(new Error('typeCheck'));
+  });
+
+  it('popush(0)', () => {
+    const state = buildMockState();
+    state.dictionaries.popush(0, toValue(dictionary));
+    expect(state.dictionaries.at(0)).toStrictEqual(dictionary);
+  });
+
+  it('popush(2)', () => {
+    const state = buildMockState();
+    state.dictionaries.popush(0, dictionary, dictionary, dictionary);
+    state.dictionaries.popush(2, dictionary);
+    expect(state.dictionaries.length).toStrictEqual(2);
+    expect(state.dictionaries.at(0)).toStrictEqual(dictionary);
+    expect(state.dictionaries.at(1)).toStrictEqual(dictionary);
+  });
+});

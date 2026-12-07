@@ -1,20 +1,35 @@
 import { vi } from 'vitest';
-import type { IState, Value } from '@psbots/types';
+import { DictionaryValue, type IAbstractValue, type IStack, type IState, type Value } from '@psbots/types';
+
+const error = (name: string): never => { throw new Error(name); };
+
+const safeAt = <TValue extends IAbstractValue = Value>(values: TValue[], index: number) => values[index] ?? error('rangecheckerror');
+
+const toStack = <TValue extends IAbstractValue = Value>(storage: TValue[], predicate: (value: IAbstractValue) => TValue = (value) => value as TValue): IStack<TValue> => ({
+  get length() {
+    return storage.length
+  },
+  get capacity() {
+    return Number.MAX_SAFE_INTEGER;
+  },
+  at: vi.fn((index: number) => safeAt(storage, index)),
+  popush: vi.fn((count: number, ...values: TValue[]) => {
+    while (count--) { storage.shift(); };
+    storage.unshift(...values.map<TValue>(predicate).reverse());
+  }),
+  swap: vi.fn((indexA: number, indexB: number) => {
+    const valueB = safeAt(storage, indexB);
+    storage[indexB] = safeAt(storage, indexA);
+    storage[indexA] = valueB;
+  })
+})
 
 export function buildMockState(): IState {
   const _operands: Value[] = [];
+  const _dictionaries: DictionaryValue[] = [];
   return {
-    operands: {
-      get length() {
-        return _operands.length
-      },
-      at: vi.fn((index: number) => {
-        return _operands[index];
-      }),
-      popush: vi.fn((count: number, ...values: Value[]) => {
-        while (count--) { _operands.shift(); };
-        _operands.unshift(...values.reverse());
-      })
-    }
-  } as unknown as IState;
+    idle: true,
+    operands: toStack(_operands),
+    dictionaries: toStack<DictionaryValue>(_dictionaries, (value) => value.type === 'dictionary' ? value as DictionaryValue: error('typeCheck'))
+  } as IState;
 }
