@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { parse, ParserError } from './tokenizer.js';
 import type { Parsed } from './tokenizer.js';
-import { nullValue } from '@psbots/types';
 import { toValue } from '@psbots/sdk';
 
 it('handles an empty string', () => {
@@ -120,6 +119,7 @@ describe('handling of special characters', () => {
 describe('parsing errors', () => {
   it('fails on unterminated strings', () => {
     try {
+      // eslint-disable-next-line @typescript-eslint/no-unused-expressions
       [...parse('"abc')];
       expect.unreachable();
     } catch (error) {

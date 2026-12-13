@@ -11,7 +11,7 @@ type EndPosAndValue = {
 };
 
 export class ParserError extends Error {
-  static override name = 'ParserError';
+  static override readonly name = 'ParserError';
 
   #offset: number;
 
@@ -153,8 +153,7 @@ export type Parsed = {
 };
 
 /** Returns nullValue if a syntax error is detected */
-export function* parse(source: string, options?: ParseOptions): Generator<Parsed> {
-  options ??= {};
+export function* parse(source: string, options: ParseOptions = {}): Generator<Parsed> {
   let { pos = 0 } = options;
   const { length } = source;
   while (pos < length) {
