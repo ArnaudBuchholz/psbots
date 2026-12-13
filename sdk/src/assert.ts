@@ -6,8 +6,8 @@ export class AssertionFailed extends Error {
   }
 }
 
-export function assert(isConditionTrue: boolean, message?: string, cause?: unknown): asserts isConditionTrue {
+export function assert(isConditionTrue: boolean, message: string = 'assertion failed', cause?: unknown): asserts isConditionTrue {
   if (!isConditionTrue) {
-    throw new AssertionFailed(message ?? 'assertion failed', cause);
+    throw new AssertionFailed(message, cause);
   }
 }

@@ -1,5 +1,5 @@
 import { vi } from 'vitest';
-import { DictionaryValue, type IAbstractValue, type IStack, type IState, type Value } from '@psbots/types';
+import type { DictionaryValue, IAbstractValue, IStack, IState, Value} from '@psbots/types';
 
 const error = (name: string): never => { throw new Error(name); };
 
