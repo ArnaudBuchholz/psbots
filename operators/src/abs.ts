@@ -20,9 +20,6 @@ operator(
     ]
   },
   ({ operands }, { integer: value }) => {
-    if (value < 0) {
-      return operands.popush(1, toIntegerValue(-value));
-    }
-    return { success: true, value: undefined };
+    return value < 0 ? operands.popush(1, toIntegerValue(-value)) : { success: true, value: undefined };
   }
 );
