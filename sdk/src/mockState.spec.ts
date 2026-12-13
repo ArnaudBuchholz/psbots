@@ -34,7 +34,7 @@ describe('dictionaries stack', () => {
 
   it('popush(0)', () => {
     const state = buildMockState();
-    state.dictionaries.popush(0, toValue(dictionary));
+    state.dictionaries.popush(0, dictionary);
     expect(state.dictionaries.at(0)).toStrictEqual(dictionary);
   });
 
