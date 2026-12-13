@@ -24,7 +24,7 @@ function toIntegerValue(integer: number): Value<'integer'> {
 
 export function toStringValue(
   string: string,
-  { isExecutable = false }: { isExecutable?: boolean; } = {}
+  { isExecutable = false }: { isExecutable?: boolean } = {}
 ): Value<'string'> {
   return {
     type: 'string',
@@ -34,10 +34,7 @@ export function toStringValue(
   };
 }
 
-export function toNameValue(
-  name: string,
-  { isExecutable = false }: { isExecutable?: boolean } = {}
-): Value<'name'> {
+export function toNameValue(name: string, { isExecutable = false }: { isExecutable?: boolean } = {}): Value<'name'> {
   return {
     type: 'name',
     isExecutable,
@@ -67,7 +64,7 @@ function _toIReadOnlyArray(values: Value[]): { array: Value[]; iArray: IReadOnly
 function toIArray(values: Value[]): IArray {
   const { array, iArray } = _toIReadOnlyArray(values);
   return Object.assign(iArray, {
-    resize(capacity: number) {},
+    resize(_capacity: number) {},
     set(index: number, value: Value): void {
       array[index] = value;
     }
@@ -105,7 +102,7 @@ function toIDictionary(mapping: ValueDictionary): IDictionary {
 type CompatiblePrimitiveValue = string | symbol | number | boolean | Value | (() => void);
 type CompatibleValue = CompatibleValue[] | { [key in string]: CompatibleValue } | CompatiblePrimitiveValue;
 
-export function toValue(value: boolean, permissions?: Partial<IValuePermissions>): Value<'boolean'>;
+export function toValue(isTrue: boolean, permissions?: Partial<IValuePermissions>): Value<'boolean'>;
 export function toValue(value: number, permissions?: Partial<IValuePermissions>): Value<'integer'>;
 export function toValue(value: string, permissions?: Partial<IValuePermissions>): Value<'string'>;
 export function toValue(name: symbol, permissions?: Partial<IValuePermissions>): Value<'name'>;
@@ -115,7 +112,7 @@ export function toValue(
   permissions?: Partial<IValuePermissions>
 ): DictionaryValue;
 export function toValue(value: CompatibleValue, permissions?: Partial<IValuePermissions>): Value;
- 
+
 export function toValue(
   value: CompatibleValue,
   { isReadOnly = false, isExecutable = false }: Partial<IValuePermissions> = {}
@@ -154,7 +151,7 @@ export function toValue(
   }
   const mapping: { [key in string]: Value } = {};
   for (const [name, item] of Object.entries(value)) {
-    mapping[name] = toValue(item, { isReadOnly, isExecutable });
+    mapping[name] = toValue(item as CompatibleValue, { isReadOnly, isExecutable });
   }
   return {
     type: 'dictionary',
